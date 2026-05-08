@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* --- "SUNRISE" THEME: Light gray bg, dark text --- */
+    @apply bg-gray-50 text-gray-900 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .card {
+    /* --- "SUNRISE" THEME: White card --- */
+    @apply bg-white shadow-lg rounded-2xl p-6 sm:p-8 border border-gray-100;
+  }
+  
+  .btn {
+    @apply px-6 py-3 rounded-xl font-bold text-base transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-95;
+    /* --- NEW: Ring offset for light mode --- */
+    @apply focus:ring-offset-white;
+  }
+  
+  .btn-primary {
+    /* --- "SUNRISE" THEME: Red button --- */
+    @apply bg-primary text-white hover:bg-primary-dark focus:ring-primary;
+  }
+
+  .btn-danger {
+    /* --- "SUNRISE" THEME: Red button --- */
+    @apply bg-primary text-white hover:bg-primary-dark focus:ring-primary;
+  }
+
+  .btn-secondary {
+    /* --- "SUNRISE" THEME: Yellow button --- */
+    @apply bg-accent text-gray-900 hover:bg-accent-dark focus:ring-accent;
+  }
+
+  .input-field {
+    /* --- "SUNRISE" THEME: Standard light input --- */
+    @apply w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-gray-900 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent read-only:bg-gray-100;
+  }
+
+  /* --- UPDATED KEYPAD STYLES FOR "SUNRISE" THEME --- */
+  .keypad-btn {
+    @apply h-12 sm:h-14 w-full text-lg sm:text-xl font-bold transition-all duration-200 rounded-lg shadow-sm disabled:opacity-50 disabled:cursor-not-allowed active:scale-95;
+  }
+
+  .keypad-btn-solution {
+    /* --- Use sky blue as the accent --- */
+    @apply keypad-btn bg-white hover:bg-gray-100 text-gray-800 border border-gray-200;
+  }
+  .keypad-btn-solution-special {
+    @apply keypad-btn bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-200;
+  }
+
+  .keypad-btn-carrots {
+    /* --- Use yellow as the accent --- */
+    @apply keypad-btn bg-white hover:bg-gray-100 text-gray-800 border border-gray-200;
+  }
+  .keypad-btn-carrots-special {
+    @apply keypad-btn bg-accent hover:bg-accent-dark text-gray-900 border border-yellow-300;
+  }
+  /* --- END NEW KEYPAD STYLES --- */
+}
+
+/* --- (Keep all your @keyframes and custom animations) --- */
+@keyframes pulseFeedback {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .9; transform: scale(1.02); }
+}
+.animate-pulseFeedback {
+  animation: pulseFeedback 1.5s ease-in-out infinite;
+}
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- THIS IS THE FIX: Removed quotes from keyframes --- */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+}
+@keyframes fallFade {
+  0% { transform: translateY(-10vh) scale(0.8); opacity: 0; }
+  25% { opacity: 0.4; }
+  50% { opacity: 0.4; }
+  75% { opacity: 0.4; }
+  100% { transform: translateY(110vh) scale(1.2); opacity: 0; }
+}
+/* --- END OF FIX --- */
